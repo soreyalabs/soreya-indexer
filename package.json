@@ -1,0 +1,35 @@
+{
+  "name": "soreya-indexer",
+  "version": "0.1.0",
+  "description": "ERC-20 Transfer index and token and wallet readers for X Layer, built from public RPC",
+  "type": "module",
+  "license": "UNLICENSED",
+  "homepage": "https://soreya.run",
+  "repository": "github:soreyalabs/soreya-indexer",
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": "./dist/index.js",
+    "./testing": "./dist/testing.js"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": { "soreya-indexer": "dist/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc",
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:live": "node --import tsx test/live.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "pg": "^8.23.1",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.0",
+    "typescript": "^5"
+  }
+}

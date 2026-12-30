@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.soreya-index/
+.env
+.env.*
+!.env.example
+*.log
