@@ -34,21 +34,15 @@ There is no database to install. By default the index lives in an embedded Postg
 ## How it indexes
 
 ```mermaid
-flowchart TD
-    A[Token or wallet address] --> B{Seen before?}
-    B -- no --> C[Find the creation block by searching historical code]
-    B -- yes --> D{Stored block hash still on the chain?}
-    D -- no, reorg --> E[Drop the newest 5,000 blocks]
-    D -- yes --> F[Read new blocks up to 15 behind the head]
-    E --> F
-    C --> F
-    F --> G[Read older blocks, back to the origin]
-    G --> H[(PostgreSQL)]
-    H --> I{History complete?}
-    I -- yes --> J[Holder list and all-time counts]
-    I -- no --> K[Transfers so far, holders unavailable with the reason]
+flowchart LR
+    A[Address] --> B["Find where it starts, or drop blocks a reorg replaced"]
+    B --> C["Read new blocks, then older ones"]
+    C --> D[(PostgreSQL)]
+    D -- history complete --> E[Holders and counts]
+    D -- still partial --> F["Transfers so far; holders unavailable, with the reason"]
 ```
 
+- **Reorgs.** The hash of the newest stored block is checked on every sync. If it changed, the last 5,000 blocks are dropped and read again. Indexing stays 15 blocks behind the head.
 - **Small steps.** X Layer's public RPC reads 100 blocks at a time. Each step is saved, so any later call continues where the last one stopped.
 - **Patient at first.** That RPC also limits how often it answers. Finding a token's creation takes up to half a minute, and a busy history several more. Run `sync` again to continue.
 - **One sync per target.** A lease row keeps two processes from indexing the same address, and works behind a connection pooler.
