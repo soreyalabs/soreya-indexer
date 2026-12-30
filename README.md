@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/soreyalabs/soreya-indexer/actions/workflows/test.yml"><img src="https://github.com/soreyalabs/soreya-indexer/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
   <a href="https://www.okx.com/xlayer"><img src="https://img.shields.io/badge/X_Layer-chain_196-55E6A5?style=flat-square&labelColor=171717" alt="X Layer: chain 196"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20%2B-F5F5F5?style=flat-square&labelColor=171717" alt="Node.js: 20%2B"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20%2B-F5F5F5?style=flat-square&labelColor=171717" alt="Node.js: 20 or newer"></a>
 </p>
 
 
