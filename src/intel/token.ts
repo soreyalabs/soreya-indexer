@@ -97,7 +97,8 @@ export async function probeContract(c: IntelContext, id: Pick<TokenIdentity, "ad
 
   // Scan the code that actually executes: the implementation for proxies.
   let exec: Fact<Hex> = id.code;
-  if (has(proxy) && proxy.value.kind !== "none") {
+  if (!has(proxy)) exec = unavailable("Proxy slots unreadable"); // the code seen may only be a proxy shell
+  else if (proxy.value.kind !== "none") {
     exec = proxy.value.implementation ? await readCode(c, proxy.value.implementation, block) : unavailable("Proxy implementation could not be resolved");
   }
   const caps: Fact<Record<CapabilityId, string[]>> = has(exec) && exec.value !== "0x" ? verified(capabilitiesIn(pushedSelectors(exec.value)), "Selectors pushed by the executed bytecode") : unavailable("Executed bytecode unavailable");

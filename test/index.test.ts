@@ -103,6 +103,13 @@ test("functions are read from the code behind a proxy, in both slot styles", asy
   }
 });
 
+test("a proxy slot that cannot be read leaves the functions unknown, not absent", async () => {
+  const c = { ...intelContext(), indexer: undefined };
+  const client = { ...c.client, getStorageAt: async () => { throw new Error("rpc down"); } } as unknown as typeof c.client;
+  const r = await scanToken({ ...c, client }, TOKEN as `0x${string}`);
+  for (const id of ["proxy", "caps"]) assert.equal(r.contract.signals.find((s) => s.id === id)?.state, "unknown", id);
+});
+
 test("the HTTP API answers only what it indexes", async () => {
   for (const p of ["/", "/v2/tokens/nope/holders", `/v2/tokens/${TOKEN}`, `/v2/tokens/${TOKEN}/owners`, `/v2/blocks/${TOKEN}/holders`]) assert.equal((await answer(p)).status, 404, p);
   assert.equal((await answer(`/v2/tokens/${TOKEN}/holders`)).status, 200);
