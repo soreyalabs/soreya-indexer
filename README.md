@@ -8,6 +8,11 @@
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20%2B-F5F5F5?style=flat-square&labelColor=171717" alt="Node.js: 20 or newer"></a>
 </p>
 
+**$SORE contract address on X Layer**
+
+```
+0xBE8BD43cF1258C0Eb0fFB162c68c2De209434d9f
+```
 
 An index of ERC-20 transfers on X Layer, and the token and wallet readers that sit on top of it. It needs only the chain's public RPC: no explorer API, no key, no paid service. [Token Scanner](https://soreya.run/scanner) and [Wallet Intelligence](https://soreya.run/wallet) run on this code.
 
